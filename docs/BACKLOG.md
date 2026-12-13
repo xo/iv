@@ -98,6 +98,15 @@ was not in 24.04. libvips is gone. A build on 24.04 links an older glibc, so
 the release binary runs on more systems. Make sure that the archives of blitz
 link there first.
 
+### Stop installing curl for ffmpeg on Windows
+
+Source: the Windows job of the Test workflow failed on 2026-12-13. The
+`avformat` DLL of the msys2 ffmpeg 9.1-2 links `libcurl-4.dll`, but the
+package does not depend on curl. Until 2026-12-10, curl came in through
+llama.cpp. Without it, Windows loads the libcurl of Strawberry Perl from the
+PATH of the runner, and ffmpeg stops with 0xc0000139. The Windows job now
+installs curl itself. When the ffmpeg package depends on curl, remove it.
+
 ### Try MINGW64 on Windows
 
 Source: D28. Windows builds under UCRT64 because the mupdf of go-fitz called

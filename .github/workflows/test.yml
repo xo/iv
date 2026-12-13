@@ -70,9 +70,14 @@ jobs:
           update: true
           # keep the runner's PATH so the Go installed below stays visible
           path-type: inherit
+          # avformat of ffmpeg 9.1-2 links libcurl, but the package does not
+          # depend on curl. Without curl, Windows loads the libcurl of
+          # Strawberry Perl from the PATH of the runner, and ffmpeg stops
+          # with 0xc0000139. Remove curl when the ffmpeg package depends on it
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-ffmpeg
+            mingw-w64-ucrt-x86_64-curl
 
       - name: Install Go
         uses: actions/setup-go@v7
