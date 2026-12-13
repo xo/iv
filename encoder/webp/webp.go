@@ -10,7 +10,7 @@ import (
 	"io"
 
 	"github.com/gen2brain/vpx/webp"
-	"github.com/kenshaw/iv/encoder"
+	"github.com/xo/iv/encoder"
 )
 
 func init() {

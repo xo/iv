@@ -1,5 +1,5 @@
 name: Homebrew
-# Keeps the formula in the kenshaw/homebrew-iv tap at the version of the latest
+# Keeps the formula in the xo/homebrew-xo tap at the version of the latest
 # published release. It runs on a schedule, and not on the release event, for
 # the same reason as the AUR workflow: a release event that does not arrive, or
 # a bump that fails, leaves the formula behind until the next release (D66). A
@@ -23,7 +23,7 @@ concurrency:
 env:
   APP: iv
   REPO: ${{ github.repository }}
-  TAP: kenshaw/homebrew-iv
+  TAP: xo/homebrew-xo
   AUTHOR_NAME: Kenneth Shaw
   AUTHOR_EMAIL: kenshaw@gmail.com
 
@@ -66,7 +66,7 @@ jobs:
         env:
           VER: ${{ steps.check.outputs.version }}
           GH_TOKEN: ${{ github.token }}
-          HOMEBREW_REPO: https://kenshaw:${{ secrets.HOMEBREW_TOKEN }}@github.com/kenshaw/homebrew-iv.git
+          HOMEBREW_REPO: https://kenshaw:${{ secrets.HOMEBREW_TOKEN }}@github.com/xo/homebrew-xo.git
         run: |
           # without pipefail, a failed curl is hidden by jq, and the bump is
           # pushed with no release notes

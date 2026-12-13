@@ -14,11 +14,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
-	"github.com/kenshaw/iv/ivimg"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
+	"github.com/xo/iv/ivimg"
 )
 
 // The terminal control sequences animated playback is drawn with.

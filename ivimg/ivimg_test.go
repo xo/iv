@@ -13,8 +13,8 @@ import (
 	"testing"
 
 	"github.com/kenshaw/colors"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestPrepareKeepsTheBytes checks that a PNG that is not scaled and has no

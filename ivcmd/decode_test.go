@@ -17,9 +17,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestDecodeFile decodes the test data through the full pipeline, checking

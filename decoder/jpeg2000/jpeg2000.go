@@ -11,9 +11,9 @@ import (
 	"context"
 	"io"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/cms"
 	"github.com/mrjoshuak/go-jpeg2000"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/cms"
 )
 
 func init() {

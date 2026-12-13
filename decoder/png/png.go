@@ -12,8 +12,8 @@ import (
 	_ "image/png"
 
 	"github.com/gen2brain/pngn"
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivimg"
 )
 
 func init() {

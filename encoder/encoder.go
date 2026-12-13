@@ -14,7 +14,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/ivimg"
 )
 
 var (

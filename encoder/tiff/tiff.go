@@ -6,7 +6,7 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/encoder"
+	"github.com/xo/iv/encoder"
 	"golang.org/x/image/tiff"
 )
 

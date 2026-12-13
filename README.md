@@ -13,14 +13,14 @@ the cover art of audio files, and it can write the result to a file.
   <a href="#building" title="Building">Building</a> |
   <a href="#performance" title="Performance">Performance</a> |
   <a href="#documents" title="Documents">Documents</a> |
-  <a href="https://github.com/kenshaw/iv/releases" title="Releases">Releases</a>
+  <a href="https://github.com/xo/iv/releases" title="Releases">Releases</a>
 </p>
 
 [![Releases][release-status]][releases]
 [![Discord Discussion][discord-status]][discord]
 
-[releases]: https://github.com/kenshaw/iv/releases "Releases"
-[release-status]: https://img.shields.io/github/v/release/kenshaw/iv?display_name=tag&sort=semver "Latest Release"
+[releases]: https://github.com/xo/iv/releases "Releases"
+[release-status]: https://img.shields.io/github/v/release/xo/iv?display_name=tag&sort=semver "Latest Release"
 [discord]: https://discord.gg/WDWAgXwJqN "Discord Discussion"
 [discord-status]: https://img.shields.io/discord/829150509658013727.svg?label=Discord&logo=Discord&colorB=7289da&style=flat-square "Discord Discussion"
 [kitty]: https://sw.kovidgoyal.net/kitty/graphics-protocol/
@@ -69,10 +69,10 @@ Homebrew], [from the AUR][via AUR] or [with Go][via Go].
 
 ### Installing with Homebrew (macOS and Linux)
 
-Install `iv` from the [`kenshaw/iv` tap][iv-tap] with [`brew`][homebrew]:
+Install `iv` from the [`xo/xo` tap][xo-tap] with [`brew`][homebrew]:
 
 ```sh
-$ brew install kenshaw/iv/iv
+$ brew install xo/xo/iv
 ```
 
 ### Installing from the AUR (Arch Linux)
@@ -95,14 +95,14 @@ $ makepkg -si
 ### Installing with Go
 
 ```sh
-$ go install github.com/kenshaw/iv@latest
+$ go install github.com/xo/iv@latest
 ```
 
 This builds `iv` from source, so it needs the C libraries that the
 [Building](#building) section names.
 
 [homebrew]: https://brew.sh/
-[iv-tap]: https://github.com/kenshaw/homebrew-iv
+[xo-tap]: https://github.com/xo/homebrew-xo
 [aur]: https://aur.archlinux.org/packages/iv-cli
 [yay]: https://github.com/Jguer/yay
 [arch-makepkg]: https://wiki.archlinux.org/title/makepkg
@@ -566,8 +566,9 @@ v0.17.3:
 | Sixel    | 21.3 ms | 21.3 ms | 21.1 ms, 0.99x           | 20.8 ms, 0.98x         | 20.8 ms, 0.98x         |
 
 Sixel encodes each image from its pixels, so its row shows the cost of
-decoding and scaling, which did not change. D26 in
-[`docs/PLAN.md`](docs/PLAN.md) has the method.
+decoding and scaling, which did not change.
+[D26](docs/decisions/D026-benchmarks-compare-the-releases-and-the-readme-holds-the.md)
+has the method.
 
 On 2026-11-20, the benchmarks compared libvips 8.18.7 with the pure Go
 codecs that replaced it (D56), on the 10 files of `testdata/` that both read:
@@ -617,11 +618,36 @@ v0.17.0 and later.
 
 ## Documents
 
-| Document                                   | For                                                                      |
-| ------------------------------------------ | ------------------------------------------------------------------------ |
-| [`README.md`](README.md)                   | A person who uses `iv`                                                   |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | A person who changes `iv`                                                |
-| [`AGENTS.md`](AGENTS.md)                   | A coding agent that changes `iv`. `CLAUDE.md` imports it for Claude Code |
-| [`docs/PLAN.md`](docs/PLAN.md)             | Each decision, and the open questions                                    |
-| [`docs/BACKLOG.md`](docs/BACKLOG.md)       | The work that is known and not done                                      |
-| [`testdata/README.md`](testdata/README.md) | The test data, one folder for each decoder                               |
+| Document                                      | For                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| [`README.md`](README.md)                      | A person who uses `iv`                                                   |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)          | A person who changes `iv`                                                |
+| [`AGENTS.md`](AGENTS.md)                      | A coding agent that changes `iv`. `CLAUDE.md` imports it for Claude Code |
+| [`docs/PLAN.md`](docs/PLAN.md)                | The purpose, the current state, and the open questions                   |
+| [`docs/decisions/`](docs/decisions/README.md) | Each decision, one file each, with an index                              |
+| [`docs/BACKLOG.md`](docs/BACKLOG.md)          | The work that is known and not done                                      |
+| [`testdata/README.md`](testdata/README.md)    | The test data, one folder for each decoder                               |
+
+## Related projects
+
+`iv` is one of the `xo` projects. It draws most formats with the pure Go
+libraries of the other `xo` projects. Each one is a separate repository:
+
+| Project | What `iv` does with it |
+| --- | --- |
+| [okage](https://github.com/xo/okage) | Draws SVG images, lottie animations and font previews, and writes a pdf |
+| [ivy](https://github.com/xo/ivy) | Draws office documents, ebooks, PDF, LaTeX and Photoshop files, and converts colors to sRGB |
+| [zuzu](https://github.com/xo/zuzu) | Draws DOT graphs, Mermaid diagrams, and Vega and Vega-Lite charts |
+| [blitz](https://github.com/xo/blitz) | Draws Markdown, HTML and web pages |
+| [magic](https://github.com/xo/magic) | Finds the type of each file, and walks a firmware image |
+| [transit](https://github.com/xo/transit) | Colors the code blocks of a Markdown file |
+| [ox](https://github.com/xo/ox) | Parses the command line |
+
+[rasterm](https://github.com/kenshaw/rasterm) writes each image to the
+terminal with Sixel, iTerm or Kitty graphics.
+
+## License
+
+The code of `iv` is under the MIT license, in [`LICENSE`](LICENSE). Some
+files in `testdata/` are under licenses of their own, and
+[`testdata/README.md`](testdata/README.md) names the license of each one.

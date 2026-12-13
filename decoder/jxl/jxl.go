@@ -11,8 +11,8 @@ import (
 	"io"
 
 	"github.com/gen2brain/jxl"
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/cms"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/cms"
 )
 
 func init() {

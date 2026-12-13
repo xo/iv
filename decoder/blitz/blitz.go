@@ -18,9 +18,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/xo/blitz"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // Render geometry. The viewport is a fixed width so a document lays out the

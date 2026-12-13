@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 // coverNames are the base names, in order of preference, that rippers and

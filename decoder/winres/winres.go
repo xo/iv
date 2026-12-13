@@ -12,9 +12,9 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/tc-hib/winres"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 func init() {

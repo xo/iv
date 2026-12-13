@@ -3,9 +3,9 @@
 This document lists work that is known and not done. Each item names where
 it came from.
 
-A decision is not a backlog item. It goes in [`PLAN.md`](PLAN.md). When an
-item here is done, delete it, and record in `PLAN.md` anything that was
-decided on the way (D21).
+A decision is not a backlog item. It goes in a file of its own in
+[`decisions/`](decisions/README.md) (D70). When an item here is done, delete
+it, and record in `decisions/` anything that was decided on the way.
 
 On 2026-11-19, GitHub had no open issue and no open pull request for `iv`, and
 the code had no `TODO` or `FIXME` comment. The items below come from the other
@@ -76,6 +76,11 @@ Source: a review of the documents on 2026-11-19. `testdata/ivy` holds no
 file for the formats camera, chm, djvu, emf, iwork, ora, pptx, ps, pub and
 vsdx, so no test draws them. Add a small file for each, with its source and
 license in `testdata/README.md`.
+
+ivy v0.6.1 draws the pages of a binary Visio file and of a Publisher file,
+and not only a preview. `decoder/ivy` still describes the two formats as
+"Visio previews" and "Publisher previews". With a test file for each, make
+sure that `iv` draws the pages, and change the descriptions.
 
 ### Keep the PNG bytes in an icon
 

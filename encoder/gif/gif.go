@@ -7,7 +7,7 @@ import (
 	"image/gif"
 	"io"
 
-	"github.com/kenshaw/iv/encoder"
+	"github.com/xo/iv/encoder"
 )
 
 func init() {

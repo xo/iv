@@ -13,9 +13,9 @@ import (
 	"strings"
 
 	"github.com/kenshaw/colors"
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/skip2/go-qrcode"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // schemes are the uri schemes rendered as a qr code. All of them name

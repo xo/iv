@@ -7,9 +7,9 @@ import (
 	"image/jpeg"
 	"io"
 
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
+	"github.com/xo/iv/ivimg"
 )
 
 // DefaultQuality is the default jpeg encode quality.

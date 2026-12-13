@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/internal/font"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/internal/font"
+	"github.com/xo/iv/ivctx"
 	"github.com/xo/okage/svg"
 )
 

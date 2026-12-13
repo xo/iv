@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestPlay checks that a pass draws every frame of an animation it can keep up

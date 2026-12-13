@@ -4,8 +4,8 @@
 package ico
 
 import (
-	"github.com/kenshaw/iv/decoder"
 	"github.com/sergeymakinen/go-ico"
+	"github.com/xo/iv/decoder"
 )
 
 func init() {

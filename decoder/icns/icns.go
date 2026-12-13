@@ -5,7 +5,7 @@ package icns
 
 import (
 	"github.com/jackmordaunt/icns/v4"
-	"github.com/kenshaw/iv/decoder"
+	"github.com/xo/iv/decoder"
 )
 
 func init() {

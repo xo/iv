@@ -6,8 +6,8 @@ import (
 	"iter"
 	"time"
 
-	"github.com/kenshaw/iv/ivctx"
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/ivctx"
+	"github.com/xo/iv/ivimg"
 )
 
 // lookahead is how many frames a producer may run ahead of the display.

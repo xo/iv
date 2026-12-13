@@ -6,8 +6,8 @@ import (
 	"math"
 	"strings"
 
-	"github.com/kenshaw/iv/internal/font"
 	"github.com/skip2/go-qrcode"
+	"github.com/xo/iv/internal/font"
 )
 
 // Card geometry, in the proportions of a printed business card: 3.5 by 2

@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/scrgb"
 	"github.com/mrjoshuak/go-openexr/exr"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/scrgb"
 )
 
 func init() {

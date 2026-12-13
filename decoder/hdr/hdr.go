@@ -11,11 +11,11 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/scrgb"
 	"github.com/mdouchement/hdr"
 	"github.com/mdouchement/hdr/codec/pfm"
 	"github.com/mdouchement/hdr/codec/rgbe"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/scrgb"
 )
 
 func init() {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kenshaw/iv/internal/font"
+	"github.com/xo/iv/internal/font"
 )
 
 // Card geometry. The card is a wide landscape panel: cover art on the left,

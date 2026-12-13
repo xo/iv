@@ -18,8 +18,8 @@ import (
 	"io"
 	"math"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/scrgb"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/scrgb"
 )
 
 func init() {

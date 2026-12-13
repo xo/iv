@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestFrameCount checks that a video plays as many frames as fill its own

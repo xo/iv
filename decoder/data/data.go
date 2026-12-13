@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/kenshaw/iv/decoder"
+	"github.com/xo/iv/decoder"
 )
 
 // prefix is the string prefix claimed by the data decoder.

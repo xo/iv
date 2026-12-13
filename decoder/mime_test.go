@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 func TestNormalizeMime(t *testing.T) {

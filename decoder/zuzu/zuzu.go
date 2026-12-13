@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 	"github.com/xo/zuzu"
 	"github.com/xo/zuzu/icons/carbon"
 	"github.com/xo/zuzu/icons/fa"

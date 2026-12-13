@@ -6,7 +6,7 @@ import (
 	"image"
 	"time"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 // DefaultDelay is the delay of a frame whose file gives it no delay, as a

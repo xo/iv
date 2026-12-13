@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestLog checks that the log holds tags of each source of a file, and the

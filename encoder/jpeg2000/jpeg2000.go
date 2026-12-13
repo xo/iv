@@ -8,8 +8,8 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/encoder"
 	"github.com/mrjoshuak/go-jpeg2000"
+	"github.com/xo/iv/encoder"
 )
 
 func init() {

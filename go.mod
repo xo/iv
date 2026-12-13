@@ -1,4 +1,4 @@
-module github.com/kenshaw/iv
+module github.com/xo/iv
 
 go 1.27.4
 

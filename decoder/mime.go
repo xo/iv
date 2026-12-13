@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 	"github.com/xo/magic"
 )
 

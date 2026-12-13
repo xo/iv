@@ -15,16 +15,16 @@ import (
 	"time"
 
 	"github.com/kenshaw/colors"
-	"github.com/kenshaw/iv/decoder"
-	// registers every decoder
-	_ "github.com/kenshaw/iv/decoder/all"
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/internal/meta"
-	// registers every encoder
-	_ "github.com/kenshaw/iv/encoder/all"
-	"github.com/kenshaw/iv/ivctx"
-	"github.com/kenshaw/iv/ivimg"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/decoder"
+	// registers every decoder
+	_ "github.com/xo/iv/decoder/all"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/internal/meta"
+	// registers every encoder
+	_ "github.com/xo/iv/encoder/all"
+	"github.com/xo/iv/ivctx"
+	"github.com/xo/iv/ivimg"
 )
 
 // DefaultEncoder is the encoder used when writing to a terminal.

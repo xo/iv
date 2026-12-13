@@ -26,8 +26,8 @@ import (
 
 	"github.com/andybalholm/brotli"
 	"github.com/bep/imagemeta"
-	"github.com/kenshaw/iv/internal/cms"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/internal/cms"
+	"github.com/xo/iv/ivctx"
 )
 
 // formats are the formats of imagemeta, by mime type.

@@ -11,10 +11,10 @@ import (
 	"context"
 
 	"github.com/gen2brain/gav1d/avif"
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/cms"
-	"github.com/kenshaw/iv/internal/heif"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/cms"
+	"github.com/xo/iv/internal/heif"
+	"github.com/xo/iv/ivctx"
 )
 
 func init() {

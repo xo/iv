@@ -18,9 +18,9 @@ import (
 	"strings"
 
 	"github.com/kenshaw/colors"
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/font"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/font"
+	"github.com/xo/iv/ivctx"
 	"github.com/xo/okage"
 	"github.com/xo/okage/svg"
 )

@@ -3,15 +3,15 @@ package all
 
 import (
 	// each package registers its encoder from init
-	_ "github.com/kenshaw/iv/encoder/avif"
-	_ "github.com/kenshaw/iv/encoder/gif"
-	_ "github.com/kenshaw/iv/encoder/heic"
-	_ "github.com/kenshaw/iv/encoder/jpeg"
-	_ "github.com/kenshaw/iv/encoder/jpeg2000"
-	_ "github.com/kenshaw/iv/encoder/jxl"
-	_ "github.com/kenshaw/iv/encoder/pdf"
-	_ "github.com/kenshaw/iv/encoder/png"
-	_ "github.com/kenshaw/iv/encoder/rasterm"
-	_ "github.com/kenshaw/iv/encoder/tiff"
-	_ "github.com/kenshaw/iv/encoder/webp"
+	_ "github.com/xo/iv/encoder/avif"
+	_ "github.com/xo/iv/encoder/gif"
+	_ "github.com/xo/iv/encoder/heic"
+	_ "github.com/xo/iv/encoder/jpeg"
+	_ "github.com/xo/iv/encoder/jpeg2000"
+	_ "github.com/xo/iv/encoder/jxl"
+	_ "github.com/xo/iv/encoder/pdf"
+	_ "github.com/xo/iv/encoder/png"
+	_ "github.com/xo/iv/encoder/rasterm"
+	_ "github.com/xo/iv/encoder/tiff"
+	_ "github.com/xo/iv/encoder/webp"
 )

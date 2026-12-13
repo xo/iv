@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 func TestPath(t *testing.T) {

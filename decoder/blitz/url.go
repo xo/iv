@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // ErrFetch is returned when the url could not be retrieved at all, which

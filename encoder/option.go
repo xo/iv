@@ -5,7 +5,7 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/ivimg"
 )
 
 // Option is an encoder option.

@@ -1,16 +1,18 @@
 # Contributing to iv
 
-Read three documents before you change anything.
+Read these documents before you change anything.
 
 [`AGENTS.md`](AGENTS.md) holds the rules: the standing rules, the layout, the
 Go conventions and the commands to run. It is written for an AI coding agent,
 and everything in it applies to a person too. `CLAUDE.md` holds one line that
 imports it, for Claude Code.
 
-[`docs/PLAN.md`](docs/PLAN.md) holds the plan and every decision this project
-made. The index at the top lists each decision with its status. Read the
-status, because some decisions amend an earlier one. The open questions for
-the maintainers are at the end.
+[`docs/PLAN.md`](docs/PLAN.md) holds the plan. The open questions for the
+maintainers are at the end of it.
+
+[`docs/decisions/`](docs/decisions/README.md) holds every decision that this
+project made, one file each. Its index lists each decision with its status.
+Read the status, because some decisions amend an earlier one.
 
 [`docs/BACKLOG.md`](docs/BACKLOG.md) holds the work that is known and not
 done.
@@ -19,9 +21,10 @@ Do not decide an open question on your own. Ask a maintainer.
 
 ## Build dependencies
 
-`iv` is cgo code, and a Go toolchain on its own cannot build it. The
-[Building](README.md#building) section of `README.md` names the libraries for
-each platform.
+`iv` is cgo code, because the `blitz` decoder is. A build with cgo off needs
+only Go, and has no `blitz` decoder. The [Building](README.md#building)
+section of `README.md` names the libraries for each platform, and the
+commands for a build with no `blitz`.
 
 ## Before you send a change
 
@@ -89,3 +92,32 @@ fails on a link, and it fails when the two folders differ. See D21.
 `.claude/settings.local.json` holds the Claude Code permissions of one
 person. The root `.gitignore` ignores it, and it ignores everything else in
 `.claude/` except the skills.
+
+## Releases
+
+The maintainers make each release. A release has a version tag, such as
+`v0.24.3`, and the Release workflow runs only for a version tag (D53).
+
+1. Make sure that every job of the Test workflow passed on the commit to
+   release.
+2. Tag the commit, and push the tag:
+
+   ```sh
+   git tag v0.24.3
+   git push origin v0.24.3
+   ```
+
+3. The Release workflow builds `iv` for Linux amd64 and arm64, for macOS
+   amd64 and arm64 and as one universal binary, and for Windows amd64
+   (D15, D32). It makes a draft release with the six archives.
+4. Write the notes of the release, and publish it:
+
+   ```sh
+   gh release edit v0.24.3 --title "iv v0.24.3" --notes-file notes.md --draft=false --latest
+   ```
+
+5. The Announce Release workflow posts the release to Discord when it is
+   published. Scheduled workflows update the AUR packages `iv-cli` and
+   `iv-cli-bin`, and the formula in the `xo/homebrew-xo` tap, within 12
+   hours (D52, D66, D69). They put the notes of the release in their
+   commits, so a release with no notes is not published to them.

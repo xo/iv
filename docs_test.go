@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 	"testing"
-	"unicode"
 )
 
 // These tests read the documents and the agent skills of the repository, not
-// the code. They hold the setup that D21 adopted from dbmeta D110.
+// the code. They hold the setup that D21 adopted from dbmeta D110, with one
+// file for each decision (D70).
 
 // TestSkillsAreCopies holds dbmeta D110, which D21 adopts. Each skill in
 // skills-lock.json is an ordinary folder under .agents/skills and under
@@ -154,110 +154,132 @@ func TestTheRootHoldsFourDocuments(t *testing.T) {
 	}
 }
 
-// decision is one decision in docs/PLAN.md.
+// decision is one decision, read from its file in docs/decisions.
 type decision struct {
 	num    int
 	title  string
 	status string
-	anchor string
+	file   string
 }
 
-// decisionHeading matches the heading of a decision:
+// decisionsDir is the folder that holds one file for each decision, and the
+// index, README.md (D70).
+var decisionsDir = filepath.Join("docs", "decisions")
+
+// indexPath is the index of the decisions.
+var indexPath = filepath.Join(decisionsDir, "README.md")
+
+// decisionFile matches the name of the file of a decision, with its number in
+// three digits so that a listing sorts in order:
 //
-//	### D8. The libvips binding is cshum/vipsgen. Decided. Amends D5.
+//	D008-the-libvips-binding-is-cshum-vipsgen.md
+var decisionFile = regexp.MustCompile(`^D(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$`)
+
+// decisionTitle matches the first line of the file of a decision:
+//
+//	# D8. The libvips binding is cshum/vipsgen
+var decisionTitle = regexp.MustCompile(`^# D(\d+)\. (.+)$`)
+
+// decisionStatus matches the third line of the file of a decision:
+//
+//	Status: Decided. Amends D5. Amended by D56.
 //
 // The status is Decided or Proposed, and then each decision that this one
 // amends or that amends it.
-var decisionHeading = regexp.MustCompile(`^### D(\d+)\. (.+?)\. ((?:Decided|Proposed)` +
+var decisionStatus = regexp.MustCompile(`^Status: ((?:Decided|Proposed)` +
 	`(?:\. (?:Amends|Amended by) D\d+)*)\.$`)
 
-// planPath is the document that holds the plan and the decisions. A small
-// library keeps its decisions there (dbmeta D111).
-var planPath = filepath.Join("docs", "PLAN.md")
-
-// decisions reads every decision in docs/PLAN.md, in the order of the
-// document.
+// decisions reads every decision in docs/decisions, in the order of their
+// numbers.
 func decisions(t *testing.T) []decision {
 	t.Helper()
+	entries, err := os.ReadDir(decisionsDir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	var out []decision
-	for i, line := range strings.Split(read(t, planPath), "\n") {
-		if !strings.HasPrefix(line, "### D") {
+	for _, e := range entries {
+		name := e.Name()
+		if name == "README.md" {
 			continue
 		}
-		m := decisionHeading.FindStringSubmatch(line)
-		if m == nil {
-			t.Errorf("%s:%d: a decision heading is \"### D<n>. <title>. <status>.\", and the status "+
-				"is Decided or Proposed, then \"Amends Dn\" or \"Amended by Dn\" if needed: %q",
-				planPath, i+1, line)
+		path := filepath.Join(decisionsDir, name)
+		fm := decisionFile.FindStringSubmatch(name)
+		if e.IsDir() || fm == nil {
+			t.Errorf("%s: the file of a decision is named D<nnn>-<title>.md, with the number "+
+				"in three digits and the title in lower case with hyphens", path)
 			continue
 		}
-		num, _ := strconv.Atoi(m[1])
+		lines := strings.SplitN(read(t, path), "\n", 4)
+		if len(lines) < 4 || lines[1] != "" {
+			t.Errorf("%s: the file of a decision opens with \"# D<n>. <title>\", a blank line, "+
+				"and \"Status: <status>.\"", path)
+			continue
+		}
+		tm, sm := decisionTitle.FindStringSubmatch(lines[0]), decisionStatus.FindStringSubmatch(lines[2])
+		switch {
+		case tm == nil:
+			t.Errorf("%s:1: the first line is \"# D<n>. <title>\", with no period at the end: %q", path, lines[0])
+			continue
+		case sm == nil:
+			t.Errorf("%s:3: the status line is \"Status: <status>.\", and the status is Decided or "+
+				"Proposed, then \"Amends Dn\" or \"Amended by Dn\" if needed: %q", path, lines[2])
+			continue
+		}
+		num, _ := strconv.Atoi(tm[1])
+		if fnum, _ := strconv.Atoi(fm[1]); fnum != num {
+			t.Errorf("%s: the name of the file says D%d, and its first line says D%d", path, fnum, num)
+		}
 		out = append(out, decision{
 			num:    num,
-			title:  m[2],
-			status: m[3],
-			anchor: anchor(strings.TrimPrefix(line, "### ")),
+			title:  tm[2],
+			status: sm[1],
+			file:   name,
 		})
 	}
 	if len(out) == 0 {
-		t.Fatalf("%s holds no decision, so there is nothing to test", planPath)
+		t.Fatalf("%s holds no decision, so there is nothing to test", decisionsDir)
 	}
+	slices.SortFunc(out, func(a, b decision) int { return a.num - b.num })
 	return out
 }
 
-// anchor returns the fragment that GitHub gives a heading. It keeps letters,
-// digits, hyphens and underscores, changes each space to a hyphen and drops
-// the rest.
-func anchor(heading string) string {
-	var b strings.Builder
-	for _, r := range strings.ToLower(heading) {
-		switch {
-		case r == ' ':
-			b.WriteRune('-')
-		case r == '-' || r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r):
-			b.WriteRune(r)
-		}
-	}
-	return "#" + b.String()
-}
-
-// TestTheDecisionIndexIsComplete compares the index at the top of the
-// decisions in docs/PLAN.md with their headings. A reader finds a decision by
-// its number in that table, so a missing row or a stale status hides it.
+// TestTheDecisionIndexIsComplete compares the index of the decisions with
+// their files. A reader finds a decision by its number in that table, so a
+// missing row or a stale status hides it.
 func TestTheDecisionIndexIsComplete(t *testing.T) {
 	rows := make(map[int]string)
-	for _, m := range regexp.MustCompile(`(?m)^\| \[D(\d+)\]\(.*$`).FindAllStringSubmatch(read(t, planPath), -1) {
+	for _, m := range regexp.MustCompile(`(?m)^\| \[D(\d+)\]\(.*$`).FindAllStringSubmatch(read(t, indexPath), -1) {
 		num, _ := strconv.Atoi(m[1])
 		if _, ok := rows[num]; ok {
-			t.Errorf("%s has two rows for D%d", planPath, num)
+			t.Errorf("%s has two rows for D%d", indexPath, num)
 		}
 		rows[num] = m[0]
 	}
 	written := make(map[int]bool)
 	for i, d := range decisions(t) {
 		if d.num != i+1 {
-			t.Errorf("%s: decision %d in the document is D%d. The numbers run from D1 with no gap",
-				planPath, i+1, d.num)
+			t.Errorf("%s: decision %d is D%d. The numbers run from D1 with no gap", decisionsDir, i+1, d.num)
 		}
 		written[d.num] = true
-		want := fmt.Sprintf("| [D%d](%s) | %s | %s |", d.num, d.anchor, d.title, d.status)
+		want := fmt.Sprintf("| [D%d](%s) | %s | %s |", d.num, d.file, d.title, d.status)
 		switch got, ok := rows[d.num]; {
 		case !ok:
-			t.Errorf("D%d has no row in the index in %s. Add:\n%s", d.num, planPath, want)
+			t.Errorf("D%d has no row in %s. Add:\n%s", d.num, indexPath, want)
 		case got != want:
-			t.Errorf("D%d: the row in the index in %s is\n%s\nand the heading says\n%s", d.num, planPath, got, want)
+			t.Errorf("D%d: the row in %s is\n%s\nand the file says\n%s", d.num, indexPath, got, want)
 		}
 	}
 	for _, num := range slices.Sorted(maps.Keys(rows)) {
 		if !written[num] {
-			t.Errorf("the index in %s has a row for D%d, and no heading holds it", planPath, num)
+			t.Errorf("%s has a row for D%d, and no file holds it", indexPath, num)
 		}
 	}
 }
 
-// TestAnAmendmentPointsBothWays fails unless both headings name each other
-// when a decision amends an earlier one. A reader who finds the older decision
-// otherwise gets a rule that no longer holds.
+// TestAnAmendmentPointsBothWays fails unless both status lines name each
+// other when a decision amends an earlier one. A reader who finds the older
+// decision otherwise gets a rule that no longer holds.
 func TestAnAmendmentPointsBothWays(t *testing.T) {
 	status := make(map[int]string)
 	for _, d := range decisions(t) {
@@ -273,7 +295,7 @@ func TestAnAmendmentPointsBothWays(t *testing.T) {
 			case !ok:
 				t.Errorf("D%d says %q, and D%d is not a decision", num, m[0], other)
 			case !strings.Contains(back, want):
-				t.Errorf("D%d says %q, and the heading of D%d does not say %q", num, m[0], other, want)
+				t.Errorf("D%d says %q, and the status of D%d does not say %q", num, m[0], other, want)
 			}
 		}
 	}
@@ -281,22 +303,23 @@ func TestAnAmendmentPointsBothWays(t *testing.T) {
 
 // decisionRef matches a reference to a decision. A reference to a decision of
 // another repository names that repository first, as in dbmeta D110. A bare
-// number, as in D3, names a decision in docs/PLAN.md.
+// number, as in D3, names a decision in docs/decisions.
 var decisionRef = regexp.MustCompile(`(?:\b([a-z0-9]+)\s+)?\bD(\d+)\b`)
 
 // TestEveryDecisionReferenceExists fails on a bare reference, such as D3, to a
-// decision that docs/PLAN.md does not hold. It reads the documents and the Go
-// files of this repository, and not the skills, which are copies of another
+// decision that docs/decisions does not hold. It reads the documents and the
+// Go files of this repository, and not the skills, which are copies of another
 // project.
 func TestEveryDecisionReferenceExists(t *testing.T) {
-	written := make(map[string]bool)
+	written := make(map[int]bool)
 	for _, d := range decisions(t) {
-		written[strconv.Itoa(d.num)] = true
+		written[d.num] = true
 	}
 	// The repositories whose decisions a document here can cite.
 	repos := map[string]bool{
 		"dbmeta": true, "dbimp": true, "usql": true, "dburl": true, "tblfmt": true,
-		"okage": true, "rasterm": true,
+		"okage": true, "rasterm": true, "ox": true, "magic": true, "ivy": true,
+		"zuzu": true, "blitz": true, "transit": true,
 	}
 	var paths []string
 	err := filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
@@ -315,11 +338,13 @@ func TestEveryDecisionReferenceExists(t *testing.T) {
 	}
 	for _, path := range paths {
 		for _, m := range decisionRef.FindAllStringSubmatch(read(t, path), -1) {
-			if repos[m[1]] || written[m[2]] {
+			// the name of the file of a decision, such as D008, is a reference
+			// with leading zeros
+			if num, _ := strconv.Atoi(m[2]); repos[m[1]] || written[num] {
 				continue
 			}
 			t.Errorf("%s: refers to D%s, which is not in %s. Name the repository first if it "+
-				"is a decision of another repository, as in dbmeta D110", path, m[2], planPath)
+				"is a decision of another repository, as in dbmeta D110", path, m[2], decisionsDir)
 		}
 	}
 }

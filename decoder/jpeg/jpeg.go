@@ -13,9 +13,9 @@ import (
 	// decodes through, and which a comic archive uses for its pages
 	_ "image/jpeg"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/cms"
-	"github.com/kenshaw/iv/ivimg"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/cms"
+	"github.com/xo/iv/ivimg"
 )
 
 func init() {

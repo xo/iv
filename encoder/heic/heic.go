@@ -8,7 +8,7 @@ import (
 	"io"
 
 	"github.com/gen2brain/h265/heic"
-	"github.com/kenshaw/iv/encoder"
+	"github.com/xo/iv/encoder"
 )
 
 func init() {

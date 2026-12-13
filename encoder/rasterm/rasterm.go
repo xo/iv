@@ -8,10 +8,10 @@ import (
 	"image"
 	"io"
 
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
-	"github.com/kenshaw/iv/ivimg"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
+	"github.com/xo/iv/ivimg"
 )
 
 func init() {

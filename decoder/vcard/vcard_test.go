@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 func TestDetect(t *testing.T) {

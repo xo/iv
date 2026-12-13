@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/encoder"
-	"github.com/kenshaw/iv/ivctx"
 	"github.com/kenshaw/rasterm"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/encoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // benchWidth and benchHeight are the display size of the benchmarks, in

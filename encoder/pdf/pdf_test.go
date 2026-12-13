@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 // tall is an image several A4 pages long, so that pagination has something to

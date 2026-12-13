@@ -12,9 +12,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/internal/cmd"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/internal/cmd"
+	"github.com/xo/iv/ivctx"
 )
 
 // maxFPS is the most frames a second that a video plays at (D43). A video

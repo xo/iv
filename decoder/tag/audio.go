@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kenshaw/iv/internal/cmd"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/internal/cmd"
+	"github.com/xo/iv/ivctx"
 )
 
 var (

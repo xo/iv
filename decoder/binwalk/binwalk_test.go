@@ -14,11 +14,11 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/kenshaw/iv/decoder"
 	"github.com/ulikunitz/xz"
+	"github.com/xo/iv/decoder"
 	// registers the decoders of the images that the walk keeps
-	_ "github.com/kenshaw/iv/decoder/jpeg"
-	_ "github.com/kenshaw/iv/decoder/png"
+	_ "github.com/xo/iv/decoder/jpeg"
+	_ "github.com/xo/iv/decoder/png"
 	"github.com/xo/magic/walk"
 )
 

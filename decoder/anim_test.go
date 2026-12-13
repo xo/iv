@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/ivctx"
 )
 
 func TestProduce(t *testing.T) {

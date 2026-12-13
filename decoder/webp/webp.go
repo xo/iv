@@ -9,7 +9,7 @@ import (
 	"context"
 
 	"github.com/gen2brain/vpx/webp"
-	"github.com/kenshaw/iv/decoder"
+	"github.com/xo/iv/decoder"
 )
 
 func init() {

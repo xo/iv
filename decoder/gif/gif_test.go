@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 )
 
 // TestDecodeAnim decodes an animated gif and checks that what comes back is

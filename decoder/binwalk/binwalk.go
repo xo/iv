@@ -15,8 +15,8 @@ import (
 	"strings"
 	"testing/fstest"
 
-	"github.com/kenshaw/iv/decoder"
-	"github.com/kenshaw/iv/ivctx"
+	"github.com/xo/iv/decoder"
+	"github.com/xo/iv/ivctx"
 	"github.com/xo/magic/walk"
 	// registers every format of the walker
 	_ "github.com/xo/magic/walk/format/all"

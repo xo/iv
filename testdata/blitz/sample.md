@@ -38,4 +38,4 @@ func main() {
 
 ---
 
-See the [iv README](https://github.com/kenshaw/iv) for more.
+See the [iv README](https://github.com/xo/iv) for more.

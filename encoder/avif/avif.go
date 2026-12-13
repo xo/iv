@@ -9,7 +9,7 @@ import (
 	"io"
 
 	"github.com/gen2brain/gav1d/avif"
-	"github.com/kenshaw/iv/encoder"
+	"github.com/xo/iv/encoder"
 )
 
 func init() {

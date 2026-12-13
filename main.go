@@ -6,7 +6,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/kenshaw/iv/ivcmd"
+	"github.com/xo/iv/ivcmd"
 	"github.com/xo/ox"
 )
 
