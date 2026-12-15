@@ -27,8 +27,8 @@ require (
 	github.com/tc-hib/winres v0.3.1
 	github.com/ulikunitz/xz v0.5.18
 	github.com/xo/blitz v0.5.1
-	github.com/xo/ivy v0.6.3
-	github.com/xo/magic v0.10.3
+	github.com/xo/ivy v0.6.7
+	github.com/xo/magic v0.10.4
 	github.com/xo/magic/compress/xz v0.10.1
 	github.com/xo/magic/compress/zstd v0.6.0
 	github.com/xo/okage v0.26.2
@@ -62,9 +62,9 @@ require (
 	github.com/bodgit/windows v1.0.1 // indirect
 	github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
-	github.com/klauspost/compress v1.20.5 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
-	github.com/klauspost/pgzip v1.3.0 // indirect
+	github.com/klauspost/pgzip v1.3.1 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
 	github.com/mattn/go-sixel v0.0.14 // indirect
 	github.com/mikelolasagasti/xz v1.0.1 // indirect
@@ -87,8 +87,8 @@ require (
 	github.com/xo/blitz/libblitz/macos-arm64 v0.1.9 // indirect
 	github.com/xo/blitz/libblitz/windows-amd64 v0.1.9 // indirect
 	github.com/xo/blitz/libblitz/windows-arm64 v0.1.9 // indirect
-	github.com/zeebo/xxh3 v1.2.0 // indirect
+	github.com/zeebo/xxh3 v1.2.1 // indirect
 	go4.org v0.0.0-20261028031214-ed6929a230fe // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 )
