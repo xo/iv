@@ -17,14 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 26.04 rather than 24.04 (ubuntu-latest): libvips needed 8.18, which
-        # 24.04 does not have. libvips is gone (D56), and 24.04 is untested
-        # since (see docs/BACKLOG.md)
+        # 24.04 rather than a newer Ubuntu: a binary needs the glibc that it
+        # was linked against, or a later one. The glibc of 24.04 is 2.39,
+        # which is also the lowest that the archives of blitz link with (D71)
         include:
           - arch: amd64
-            os: ubuntu-26.04
+            os: ubuntu-24.04
           - arch: arm64
-            os: ubuntu-26.04-arm
+            os: ubuntu-24.04-arm
     steps:
       # blitz is the only C code, and it links fontconfig and freetype
       - name: Install build dependencies
@@ -44,6 +44,20 @@ jobs:
       - name: Build ${{ matrix.arch }}
         run: |
           ./build.sh -v $VER -a ${{ matrix.arch }}
+      # a dependency that was built against a newer glibc raises the version
+      # that the binary needs, and the binary then does not start on an older
+      # system. The release stops here instead (D71)
+      - name: Check the glibc version
+        env:
+          GLIBC_FLOOR: '2.39'
+        run: |
+          BIN=build/linux/${{ matrix.arch }}/${VER#v}/$APP
+          NEED=$(objdump -T "$BIN" |grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' |sed 's/^GLIBC_//' |sort -V |tail -n 1)
+          echo "$BIN needs glibc $NEED"
+          if [ "$(printf '%s\n' "$NEED" "$GLIBC_FLOOR" |sort -V |tail -n 1)" != "$GLIBC_FLOOR" ]; then
+            echo "::error::$BIN needs glibc $NEED, which is newer than $GLIBC_FLOOR"
+            exit 1
+          fi
       - name: Archive artifacts
         uses: actions/upload-artifact@v7
         with:

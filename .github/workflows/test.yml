@@ -16,12 +16,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 26.04 rather than 24.04 (ubuntu-latest): libvips needed 8.18,
-          # which 24.04 does not have. libvips is gone (D56), and 24.04 is
-          # untested since (see docs/BACKLOG.md)
-          - os: ubuntu-26.04
+          # 24.04, because the release builds the Linux binaries there, for
+          # an older glibc (D71). The jobs Test (no cgo) and Lint run on
+          # 26.04, so CI builds on both
+          - os: ubuntu-24.04
             shell: bash
-          - os: ubuntu-26.04-arm
+          - os: ubuntu-24.04-arm
             shell: bash
           - os: macos-latest
             shell: bash

@@ -91,12 +91,41 @@ place of the PNG.
 
 ## Builds
 
-### Try Ubuntu 24.04 in CI and for the release
+### Publish iv to apt.xoxo.sh and rpm.xoxo.sh
 
-Source: D56. CI and the release build on Ubuntu 26.04, because libvips 8.18
-was not in 24.04. libvips is gone. A build on 24.04 links an older glibc, so
-the release binary runs on more systems. Make sure that the archives of blitz
-link there first.
+Source: a request of a maintainer on 2026-12-19, through the zuzu session,
+and D71. Every `xo` command shares one apt repository at
+`https://apt.xoxo.sh` and one rpm repository at `https://rpm.xoxo.sh/`. zuzu
+publishes there (zuzu D65). The workflows `apt.yml` and `rpm.yml` of usql
+assume one command for each bucket, and delete the packages of the other
+commands, so do not copy them.
+
+On 2026-12-19, the zuzu session reported a design for the shared buckets that
+a maintainer approved, staged in xo/zuzu:
+
+- In the apt bucket, each command writes and deletes only its own folder
+  `pool/main/X/COMMAND`, and builds the index over the whole pool.
+- In the rpm bucket, each command uploads and deletes only the files that
+  match `COMMAND-[0-9]*.rpm`, and never deletes repodata.
+
+When xo/zuzu has these workflows on its main branch, copy them from there.
+Give them cron minutes that no other command uses. zuzu uses 17, 27 and 37,
+usql uses 33, 43 and 53, and `iv` uses 23 and 33.
+
+The packages of `iv` differ from those of zuzu in two ways:
+
+- The binary of `iv` is not static. Its packages depend on fontconfig,
+  libgcc and glibc 2.39 or later.
+- The archives of `iv` hold the binary and `LICENSE`, and no folder
+  `licenses`.
+
+### Lower the glibc floor below 2.39
+
+Source: D71. The Linux binaries need glibc 2.39, so they do not start on
+Debian 12 or on RHEL 9. `libblitz1.a` of blitz calls `__isoc23_sscanf` and
+`__isoc23_strtol`, so `iv` needs glibc 2.38 at least. Ask blitz to build its
+archives without them. Then build the Linux binaries in a container with an
+older glibc, and lower `GLIBC_FLOOR` in the Release workflow.
 
 ### Stop installing curl for ffmpeg on Windows
 

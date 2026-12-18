@@ -1,6 +1,6 @@
 # D14. CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04
 
-Status: Decided. Amended by D68.
+Status: Decided. Amended by D68. Amended by D71.
 
 The test workflow runs on `ubuntu-26.04`, `ubuntu-26.04-arm`, `macos-latest`
 and `windows-latest`. `8e060d0` (2026-06-23) first moved Linux to 26.04, and
