@@ -1,6 +1,6 @@
 # D66. A scheduled workflow keeps the Homebrew formula current
 
-Status: Decided. Amends D52. Amended by D69.
+Status: Decided. Amends D52. Amended by D69. Amended by D73.
 
 Announce Release bumped the formula in the `kenshaw/homebrew-iv` tap when a
 release was published, as it did for the AUR packages before D52. Nothing

@@ -21,12 +21,11 @@ name: APT
 # again. The programs run at other minutes of the hour, so this is rare.
 on:
   schedule:
-    # every 12 hours, 8 minutes after the Homebrew workflow. The minute is not
-    # 0, because many scheduled workflows start on the hour, and GitHub delays
-    # or drops runs then. Two programs that publish at the same minute race
-    # on the shared index. The apt and rpm workflows of the other programs of
-    # xo run at the minutes 19, 27, 29, 37, 43, 47, 49, 53, 57 and 59, so
-    # these run at others
+    # every 12 hours. The minute is not 0, because many scheduled workflows
+    # start on the hour, and GitHub delays or drops runs then. Two programs
+    # that publish at the same minute race on the shared index. The apt and
+    # rpm workflows of the other programs of xo run at the minutes 19, 27,
+    # 29, 37, 43, 47, 49, 53, 57 and 59, so these run at others
     - cron: '41 */12 * * *'
   workflow_dispatch:
     inputs:

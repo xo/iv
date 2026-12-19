@@ -6,10 +6,11 @@ name: Homebrew
 # run that finds the formula current changes nothing.
 on:
   schedule:
-    # every 12 hours, 10 minutes after the AUR workflow. The minute is not 0,
-    # because many scheduled workflows start on the hour, and GitHub delays or
-    # drops runs then
-    - cron: '33 */12 * * *'
+    # every 12 hours. The minute is not 0, because many scheduled workflows
+    # start on the hour, and GitHub delays or drops runs then. The Homebrew
+    # workflows of the other programs of xo push to the same tap at the
+    # minutes 7, 9, 17, 33 and 39, so this one runs at another (D73)
+    - cron: '3 */12 * * *'
   workflow_dispatch:
 
 permissions:
