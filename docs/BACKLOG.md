@@ -91,34 +91,6 @@ place of the PNG.
 
 ## Builds
 
-### Publish iv to apt.xoxo.sh and rpm.xoxo.sh
-
-Source: a request of a maintainer on 2026-12-19, through the zuzu session,
-and D71. Every `xo` command shares one apt repository at
-`https://apt.xoxo.sh` and one rpm repository at `https://rpm.xoxo.sh/`. zuzu
-publishes there (zuzu D65). The workflows `apt.yml` and `rpm.yml` of usql
-assume one command for each bucket, and delete the packages of the other
-commands, so do not copy them.
-
-On 2026-12-19, the zuzu session reported a design for the shared buckets that
-a maintainer approved, staged in xo/zuzu:
-
-- In the apt bucket, each command writes and deletes only its own folder
-  `pool/main/X/COMMAND`, and builds the index over the whole pool.
-- In the rpm bucket, each command uploads and deletes only the files that
-  match `COMMAND-[0-9]*.rpm`, and never deletes repodata.
-
-When xo/zuzu has these workflows on its main branch, copy them from there.
-Give them cron minutes that no other command uses. zuzu uses 17, 27 and 37,
-usql uses 33, 43 and 53, and `iv` uses 23 and 33.
-
-The packages of `iv` differ from those of zuzu in two ways:
-
-- The binary of `iv` is not static. Its packages depend on fontconfig,
-  libgcc and glibc 2.39 or later.
-- The archives of `iv` hold the binary and `LICENSE`, and no folder
-  `licenses`.
-
 ### Lower the glibc floor below 2.39
 
 Source: D71. The Linux binaries need glibc 2.39, so they do not start on

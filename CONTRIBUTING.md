@@ -121,3 +121,11 @@ The maintainers make each release. A release has a version tag, such as
    `iv-cli-bin`, and the formula in the `xo/homebrew-xo` tap, within 12
    hours (D52, D66, D69). They put the notes of the release in their
    commits, so a release with no notes is not published to them.
+6. The APT and RPM workflows put the packages of the release in the
+   repositories at `apt.xoxo.sh` and `rpm.xoxo.sh` within 12 hours (D72).
+   To publish sooner, start a workflow by hand:
+
+   ```sh
+   gh workflow run apt.yml
+   gh workflow run rpm.yml
+   ```

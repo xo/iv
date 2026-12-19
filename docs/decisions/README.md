@@ -98,3 +98,4 @@ A new decision gets the next number, a file of its own, and a row here.
 | [D69](D069-iv-moves-to-the-xo-organization.md) | iv moves to the xo organization | Decided. Amends D66 |
 | [D70](D070-each-decision-is-a-file-of-its-own.md) | Each decision is a file of its own | Decided. Amends D21 |
 | [D71](D071-the-linux-release-builds-on-ubuntu-24-04-for-glibc-2-39.md) | The Linux release builds on Ubuntu 24.04, for glibc 2.39 | Decided. Amends D14 |
+| [D72](D072-iv-publishes-deb-and-rpm-packages-to-the-repositories-of-xo.md) | iv publishes deb and rpm packages to the repositories of xo | Decided |

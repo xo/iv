@@ -1,0 +1,49 @@
+# The nFPM configuration of the iv package for Debian and Ubuntu (D72). The
+# apt workflow runs nFPM in a directory that holds the binary iv and its
+# LICENSE, from one release archive, and sets the variables below.
+#
+# The binary links fontconfig, libgcc and glibc (D56, D71), so the package
+# depends on them. The workflow reads the glibc version that the binary needs,
+# and writes it in place of @GLIBC@ in a copy of this file. A binary of an
+# older release can need a newer glibc than the one of the latest release.
+#
+# The workflow sets SOURCE_DATE_EPOCH to the time of the release. nFPM then
+# gives each file that time, so a package that the workflow builds again for
+# the same release is the same file, with the same checksum.
+name: iv
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: graphics
+priority: optional
+maintainer: ${MAINTAINER}
+homepage: https://github.com/xo/iv
+license: MIT
+description: |-
+  view images in the terminal with Sixel, iTerm or Kitty graphics
+  iv draws images, vector graphics, diagrams, documents, video, audio cover
+  art and fonts in the terminal, with Sixel, iTerm or Kitty graphics. It can
+  also write the result to a file.
+depends:
+  - libc6 (>= @GLIBC@)
+  - libfontconfig1
+  - libgcc-s1
+suggests:
+  # iv runs ffmpeg and ffprobe to play a video, and to draw the waveform of
+  # an audio file
+  - ffmpeg
+disable_globbing: true
+deb:
+  # xz makes a smaller package than gzip, and dpkg reads it on every release
+  # of Debian and Ubuntu that apt can reach the repository from
+  compression: xz
+contents:
+  - src: ./iv
+    dst: /usr/bin/iv
+    file_info:
+      mode: 0755
+  # Debian keeps the license of a package in this file
+  - src: ./LICENSE
+    dst: /usr/share/doc/iv/copyright
+    file_info:
+      mode: 0644

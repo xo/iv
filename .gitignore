@@ -39,9 +39,11 @@
 
 # the patterns above are for stray output, not for fixtures: testdata holds
 # png, ico, ttf, xps, txt, xml and html files that are all meant to be tracked,
-# and docs/screenshots holds the screenshots of the README
+# docs/screenshots holds the screenshots of the README, and .github holds the
+# workflows and the nFPM configurations of the packages
 !/testdata/**
 !/docs/screenshots/*.png
+!/.github/**
 
 # the linter configuration and the workflows, which *.yml would otherwise
 # ignore

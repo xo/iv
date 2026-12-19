@@ -53,10 +53,13 @@ them.
 ## Installing
 
 You can install `iv` [from a release][via Release], [with Homebrew][via
-Homebrew], [from the AUR][via AUR] or [with Go][via Go].
+Homebrew], [with apt][via apt], [with dnf][via dnf], [from the AUR][via AUR]
+or [with Go][via Go].
 
 [via Release]: #installing-from-a-release
 [via Homebrew]: #installing-with-homebrew-macos-and-linux
+[via apt]: #installing-with-apt-debian-and-ubuntu
+[via dnf]: #installing-with-dnf-fedora-and-rhel
 [via AUR]: #installing-from-the-aur-arch-linux
 [via Go]: #installing-with-go
 
@@ -74,6 +77,43 @@ Install `iv` from the [`xo/xo` tap][xo-tap] with [`brew`][homebrew]:
 ```sh
 $ brew install xo/xo/iv
 ```
+
+### Installing with apt (Debian and Ubuntu)
+
+Install `iv` from the apt repository of the `xo` programs, at
+`apt.xoxo.sh`. It has packages for amd64 and arm64. The packages need glibc
+2.39 or later, so they install on Debian 13 and later, and on Ubuntu 24.04
+and later.
+
+```sh
+$ sudo install -d -m 0755 /etc/apt/keyrings
+$ sudo curl -fsSLo /etc/apt/keyrings/xo.gpg https://apt.xoxo.sh/iv.gpg
+$ echo 'deb [signed-by=/etc/apt/keyrings/xo.gpg] https://apt.xoxo.sh stable main' \
+    | sudo tee /etc/apt/sources.list.d/xo.list
+$ sudo apt update
+$ sudo apt install iv
+```
+
+The other `xo` programs are in the same repository, so these files are named
+`xo`, and not `iv`. If you added the repository for another `xo` program
+already, run only the last command. Install `ffmpeg` too, to play a video or
+to draw the waveform of an audio file.
+
+### Installing with dnf (Fedora and RHEL)
+
+Install `iv` from the RPM repository of the `xo` programs, at
+`rpm.xoxo.sh`. It has packages for x86_64 and aarch64. The packages need
+glibc 2.39 or later, so they install on Fedora 40 and later, and on RHEL 10
+and the systems built from it.
+
+```sh
+$ sudo curl -fsSLo /etc/yum.repos.d/iv.repo https://rpm.xoxo.sh/iv.repo
+$ sudo dnf install iv
+```
+
+Both repositories sign with the key whose fingerprint is
+`676217B50889051349CA59A528421EF60123BBBF`. Both follow a release within
+about 12 hours.
 
 ### Installing from the AUR (Arch Linux)
 

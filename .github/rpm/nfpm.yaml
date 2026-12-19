@@ -1,0 +1,51 @@
+# The nFPM configuration of the iv package for RHEL, CentOS Stream, Rocky,
+# Alma, Fedora and Amazon Linux (D72). The rpm workflow runs nFPM in a
+# directory that holds the binary iv and its LICENSE, from one release
+# archive, and sets the variables below.
+#
+# The binary links fontconfig, libgcc and glibc (D56, D71), so the package
+# depends on them. The workflow reads the glibc version that the binary needs,
+# and writes it in place of @GLIBC@ in a copy of this file. A system with an
+# older glibc, such as RHEL 9, cannot install the package.
+#
+# nFPM signs the package with the key in RPM_KEY_FILE, which is the key of the
+# apt repository, and reads its passphrase from NFPM_RPM_PASSPHRASE.
+name: iv
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: 1
+maintainer: ${MAINTAINER}
+homepage: https://github.com/xo/iv
+license: MIT
+description: |-
+  view images in the terminal with Sixel, iTerm or Kitty graphics
+  iv draws images, vector graphics, diagrams, documents, video, audio cover
+  art and fonts in the terminal, with Sixel, iTerm or Kitty graphics. It can
+  also write the result to a file.
+depends:
+  - glibc >= @GLIBC@
+  - fontconfig
+  - libgcc
+suggests:
+  # iv runs ffmpeg and ffprobe to play a video, and to draw the waveform of
+  # an audio file
+  - ffmpeg
+disable_globbing: true
+rpm:
+  # xz makes a smaller package than gzip, and rpm reads it on every release
+  # that dnf or yum can reach the repository from
+  compression: xz
+  signature:
+    key_file: ${RPM_KEY_FILE}
+contents:
+  - src: ./iv
+    dst: /usr/bin/iv
+    file_info:
+      mode: 0755
+  # an RPM package keeps its license in this directory
+  - src: ./LICENSE
+    dst: /usr/share/licenses/iv/LICENSE
+    type: license
+    file_info:
+      mode: 0644
