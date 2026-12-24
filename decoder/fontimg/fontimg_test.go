@@ -209,7 +209,7 @@ func testDecode(t *testing.T, ctx context.Context, name string) *image.RGBA {
 }
 
 // testFace loads the font in testdata/fontimg into a database of its own.
-func testFace(t *testing.T, name string) (*svg.FontDatabase, svg.FontID, *svg.FaceInfo) {
+func testFace(t *testing.T, name string) (*svg.FontDatabase, svg.FontKey, *svg.FaceInfo) {
 	t.Helper()
 	buf, err := os.ReadFile(filepath.Join("..", "..", "testdata", "fontimg", name))
 	if err != nil {

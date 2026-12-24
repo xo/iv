@@ -154,7 +154,7 @@ type line struct {
 //
 // The family is the typographic family, such as "Figtree", so the style is
 // the typographic subfamily, such as "Light Italic", when the face has one.
-func specimen(db *svg.FontDatabase, id svg.FontID, info *svg.FaceInfo, pathName string, size int, weight uint, emoji emojiKind) []line {
+func specimen(db *svg.FontDatabase, id svg.FontKey, info *svg.FaceInfo, pathName string, size int, weight uint, emoji emojiKind) []line {
 	head := familyName(info, pathName)
 	if s := subfamily(db, id); s != "" {
 		head += ", " + s
@@ -198,11 +198,11 @@ func specimen(db *svg.FontDatabase, id svg.FontID, info *svg.FaceInfo, pathName 
 // lowercase letters.
 func emojiOf(db *svg.FontDatabase, style svg.TextStyle) emojiKind {
 	style.Size = 16
-	run, err := svg.ShapeText(emojiLine, style, svg.WithFontDatabase(db))
+	run, err := svg.ShapeText(emojiLine, style, svg.WithFontResolver(db))
 	if err != nil || !run.HasColorGlyphs() {
 		return noEmoji
 	}
-	if _, err := svg.ShapeText(characters[0].text, style, svg.WithFontDatabase(db)); errors.Is(err, okage.ErrSVGTextNoFont) {
+	if _, err := svg.ShapeText(characters[0].text, style, svg.WithFontResolver(db)); errors.Is(err, okage.ErrSVGTextNoFont) {
 		return onlyEmoji
 	}
 	return someEmoji
@@ -211,7 +211,7 @@ func emojiOf(db *svg.FontDatabase, style svg.TextStyle) emojiKind {
 // version returns the version of the face, without the word "Version" and
 // without what follows a semicolon. A font often adds the data of its build
 // there, as in "Version 2.057;GOOG;noto-emoji:20260911:fc4ca365e7c2".
-func version(db *svg.FontDatabase, id svg.FontID) string {
+func version(db *svg.FontDatabase, id svg.FontKey) string {
 	s, _ := db.FaceName(id, nameVersion)
 	s, _, _ = strings.Cut(s, ";")
 	return strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(s), "Version "))
@@ -219,7 +219,7 @@ func version(db *svg.FontDatabase, id svg.FontID) string {
 
 // subfamily returns the typographic subfamily of the face, or its subfamily
 // when it has none, or "".
-func subfamily(db *svg.FontDatabase, id svg.FontID) string {
+func subfamily(db *svg.FontDatabase, id svg.FontKey) string {
 	for _, nameID := range []uint16{nameTypographicSubfamily, nameSubfamily} {
 		if s, ok := db.FaceName(id, nameID); ok && s != "" {
 			return s
@@ -277,7 +277,7 @@ func draw(db *svg.FontDatabase, lines []line, style svg.TextStyle, c *ivctx.Conf
 			s, ldb = svg.TextStyle{Family: font.Family(), Weight: 400}, font.Database()
 		}
 		s.Size = float32(l.size) * pt
-		run, err := svg.ShapeText(l.text, s, svg.WithFontDatabase(ldb))
+		run, err := svg.ShapeText(l.text, s, svg.WithFontResolver(ldb))
 		switch {
 		case errors.Is(err, okage.ErrSVGTextNoFont):
 			// a line that no font draws, as the name of a font of emoji on

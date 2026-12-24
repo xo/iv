@@ -101,7 +101,7 @@ func Measure(s string, size int, bold bool) float64 {
 	if bold {
 		style.Weight = 700
 	}
-	run, err := svg.ShapeText(s, style, svg.WithFontDatabase(f.db))
+	run, err := svg.ShapeText(s, style, svg.WithFontResolver(f.db))
 	if err != nil {
 		return float64(len([]rune(s))) * float64(size) * adv
 	}
