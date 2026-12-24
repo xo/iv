@@ -47,9 +47,9 @@ This is the state of 2026-12-13, after D70.
   run `ffmpeg` and `ffprobe`.
 - `iv` plays an animated gif, png, webp or jpeg xl, a heic or avif sequence,
   a lottie or a video, and `--page` selects a frame (D19, D42, D43, D61).
-- CI tests and lints each push on Linux amd64 and arm64, macOS and Windows
-  (D14, D29). A version tag builds a release for the same 64-bit platforms
-  (D15, D32, D53). Scheduled workflows keep the AUR packages and the Homebrew
+- CI tests and lints each push on Linux amd64 and arm64 and on Windows (D14,
+  D29). A maintainer starts the tests on macOS by hand (D74). A version tag
+  builds a release for Linux, macOS and Windows (D15, D32, D53). Scheduled workflows keep the AUR packages and the Homebrew
   formula in the `xo/homebrew-xo` tap current (D52, D66, D69).
 - `go test -race -timeout 30m ./...` passes, and fails when a command or a
   file that a test needs is missing (D27). `./test.sh` draws each file in

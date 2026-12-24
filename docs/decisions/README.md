@@ -40,7 +40,7 @@ A new decision gets the next number, a file of its own, and a row here.
 | [D11](D011-test-data-has-one-folder-per-decoder-and-test-sh-renders-all.md) | Test data has one folder per decoder, and test.sh renders all of it | Decided |
 | [D12](D012-a-test-skips-when-its-tool-its-library-support-or-its-file.md) | A test skips when its tool, its library support or its file is missing | Proposed. Amended by D27 |
 | [D13](D013-test-data-is-checked-out-with-no-line-ending-conversion.md) | Test data is checked out with no line ending conversion | Decided |
-| [D14](D014-ci-tests-on-linux-macos-and-windows-and-linux-runs-ubuntu-26.md) | CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04 | Decided. Amended by D68. Amended by D71 |
+| [D14](D014-ci-tests-on-linux-macos-and-windows-and-linux-runs-ubuntu-26.md) | CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04 | Decided. Amended by D68. Amended by D71. Amended by D74 |
 | [D15](D015-a-release-builds-for-linux-macos-and-windows.md) | A release builds for Linux, macOS and Windows | Decided |
 | [D16](D016-markdown-html-and-web-pages-render-with-xo-blitz.md) | Markdown, HTML and web pages render with xo/blitz | Decided. Amended by D38 |
 | [D17](D017-mime-detection-uses-libmagic-through-xo-magic.md) | Mime detection uses libmagic through xo/magic | Decided. Amends D6 |
@@ -100,3 +100,4 @@ A new decision gets the next number, a file of its own, and a row here.
 | [D71](D071-the-linux-release-builds-on-ubuntu-24-04-for-glibc-2-39.md) | The Linux release builds on Ubuntu 24.04, for glibc 2.39 | Decided. Amends D14 |
 | [D72](D072-iv-publishes-deb-and-rpm-packages-to-the-repositories-of-xo.md) | iv publishes deb and rpm packages to the repositories of xo | Decided |
 | [D73](D073-the-homebrew-workflow-runs-at-minute-3.md) | The Homebrew workflow runs at minute 3 | Decided. Amends D66 |
+| [D74](D074-the-macos-tests-run-in-a-workflow-started-by-hand.md) | The macOS tests run in a workflow started by hand | Decided. Amends D14 |

@@ -39,13 +39,14 @@ go test -race -timeout 30m ./...
 golangci-lint run ./...
 ```
 
-CI runs the same tests on Linux, macOS and Windows. The tests fail when a
-decoder command is missing, so install `ffmpeg` first. The Optional tools
-section of [`README.md`](README.md#optional-tools) says what it is for.
+CI runs the same tests on Linux and Windows for each push. The macOS workflow
+runs them on macOS, and a maintainer starts it by hand (D74). The tests fail
+when a decoder command is missing, so install `ffmpeg` first. The Optional
+tools section of [`README.md`](README.md#optional-tools) says what it is for.
 
 After you push, make sure that every job of the Test workflow on GitHub
-passes. A test can pass on your computer and fail on the slower macOS runner,
-or on Windows, where a command ends each line of its output with `\r\n`.
+passes. A test can pass on your computer and fail on a slower runner, or on
+Windows, where a command ends each line of its output with `\r\n`.
 
 If you changed a decoder, an encoder or the pipeline, also run the smoke test.
 It renders every file in `testdata/` through the command:
@@ -99,7 +100,8 @@ The maintainers make each release. A release has a version tag, such as
 `v0.24.3`, and the Release workflow runs only for a version tag (D53).
 
 1. Make sure that every job of the Test workflow passed on the commit to
-   release.
+   release. Then start the macOS workflow from the Actions page of the
+   repository, and make sure that it passed too (D74).
 2. Tag the commit, and push the tag:
 
    ```sh

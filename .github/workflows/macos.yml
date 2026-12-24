@@ -1,0 +1,51 @@
+name: macOS
+# GitHub often has no macOS runner free, and a job that gets no runner fails
+# its run. So the macOS job is not in the Test workflow, and a maintainer
+# starts this one by hand, before each release (D74)
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: stable
+  CGO_ENABLED: '1'
+
+jobs:
+  test:
+    name: Test (macos-latest)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # blitz is the only C code, and it links only the libraries of the
+      # system. A test fails when a decoder command is missing (D27)
+      - name: Install decoder commands
+        run: |
+          brew install --quiet ffmpeg
+
+      - name: Install Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Versions
+        run: |
+          go version
+          go env CC CGO_ENABLED
+
+      - name: Build
+        run: |
+          go build ./...
+
+      - name: Vet
+        run: |
+          go vet ./...
+
+      - name: Test
+        # the race detector makes the pure Go decoders slow, and the ivcmd
+        # tests take more than the 10 minutes that go test allows by default
+        # on the macOS runner
+        run: |
+          go test -race -timeout 30m -v ./...

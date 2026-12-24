@@ -43,11 +43,11 @@ every other agent read the same rules. Edit this file, not that one.
 | measuring a change for speed | the Performance section of `README.md`, and D26 |
 | changing animation | `ivcmd/animate.go`, `decoder/anim.go`, D19, D42 and D43 |
 | changing how the output of `iv` looks in a terminal | `docs/screenshots/screenshots.sh`. Run it, and look at each screenshot |
-| changing a workflow | D14, D15, D52, D53, D66, D68, D69, D71, D72 and D73, and the comments in `.github/workflows/` |
+| changing a workflow | D14, D15, D52, D53, D66, D68, D69, D71, D72, D73 and D74, and the comments in `.github/workflows/` |
 | writing a document, a code comment, an error message or a commit message | the `simple-english` skill. Load it first |
 | writing or reviewing Go code | the `go-pedantry` skill. Load it first, then the Go conventions below |
 | adding or updating an agent skill | the Agent skills section of `CONTRIBUTING.md`, and D21 |
-| making a release | the Releases section of `CONTRIBUTING.md`, then D15, D53, D69, D71 and D72 |
+| making a release | the Releases section of `CONTRIBUTING.md`, then D15, D53, D69, D71, D72 and D74 |
 
 `CONTRIBUTING.md` is the same guide for a person, and shorter. `README.md` is
 for a person who uses `iv`.
@@ -186,9 +186,12 @@ go test -race -timeout 30m ./...
 golangci-lint run ./...
 ```
 
-CI runs `go test -race -timeout 30m -v ./...` on Linux amd64 and arm64, macOS
-and Windows (D14). The job `Test (no cgo)` builds, vets and tests on Linux
-with `CGO_ENABLED=0`, with no race detector (D68). If you changed what a build
+CI runs `go test -race -timeout 30m -v ./...` on Linux amd64 and arm64 and on
+Windows (D14). The job `Test (no cgo)` builds, vets and tests on Linux
+with `CGO_ENABLED=0`, with no race detector (D68). It also vets the code for
+macOS. No push runs the tests on macOS, so a CI run that passes says nothing
+about them. A maintainer starts the macOS workflow, `macos.yml`, from the
+Actions page (D74). If you changed what a build
 with no blitz does, run its tests too:
 
 ```sh
@@ -199,13 +202,13 @@ CI runs `golangci-lint run ./...` with the release that the
 Lint job in `.github/workflows/test.yml` pins (D29). The tests need every
 decoder command, which is `ffmpeg` and its `ffprobe` (D27, D49).
 
-Two kinds of fault pass on Linux and fail in CI:
+Two kinds of fault pass on Linux and fail on another runner:
 
 - A runner is slower than a workstation, and the race detector makes the pure
   Go decoders slower again. With the race detector, the `ivcmd` tests take 4
   minutes on a workstation with 32 cores, and more than 10 minutes on the
   macOS runner. If a change makes a package take more than 10 minutes here,
-  it can pass the limit of 30 minutes in CI.
+  it can pass the limit of 30 minutes there.
 - On Windows, a command ends each line of its output with a carriage return
   and a line feed. A pattern that reads a line must accept `\r\n`, and its
   test must give it both line ends, as `TestProbeParsing` in
