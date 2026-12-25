@@ -1,6 +1,6 @@
 # D15. A release builds for Linux, macOS and Windows
 
-Status: Decided.
+Status: Decided. Amended by D75.
 
 `5bdd98e` (2025-01-02) cut the release to Linux amd64 and turned off macOS,
 Windows and ARM, with no reason. `3890a24` put back the ARM cross builds,

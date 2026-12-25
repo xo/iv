@@ -67,23 +67,17 @@ jobs:
 
   build_for_macos:
     name: Build for macOS (${{ matrix.arch }})
-    runs-on: ${{ matrix.os }}
+    # both archs build on an Intel runner, because GitHub often has no arm64
+    # runner free. The C compiler of Apple builds for both (D75)
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:
-        # each arch builds natively, with the C compiler of its runner, for
-        # the archives of blitz
-        include:
-          - arch: amd64
-            os: macos-15-intel
-          - arch: arm64
-            os: macos-latest
+        arch: [amd64, arm64]
     steps:
-      # build.sh packs with gtar and reports with sha256sum, neither of which
-      # macos ships. blitz links only the frameworks of macOS
-      - name: Install build dependencies
-        run: |
-          brew install --quiet coreutils gnu-tar
+      # there is nothing to install. blitz links only the frameworks of macOS,
+      # the runner has the gtar that build.sh packs with, and macOS 15 has
+      # sha256sum (D75)
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Go
@@ -104,11 +98,8 @@ jobs:
     name: Build for macOS (universal)
     needs:
       - build_for_macos
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
-      - name: Install build dependencies
-        run: |
-          brew install --quiet coreutils gnu-tar
       - name: Download artifacts
         uses: actions/download-artifact@v8
       - name: Build universal
