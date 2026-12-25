@@ -79,7 +79,7 @@ A new decision gets the next number, a file of its own, and a row here.
 | [D50](D050-ivy-draws-every-pdf-and-asks-for-a-missing-password.md) | ivy draws every pdf, and asks for a missing password | Decided. Amends D49 |
 | [D51](D051-a-spreadsheet-is-drawn-in-landscape-by-default.md) | A spreadsheet is drawn in landscape by default | Decided |
 | [D52](D052-a-scheduled-workflow-keeps-the-aur-packages-current.md) | A scheduled workflow keeps the AUR packages current | Decided. Amended by D66 |
-| [D53](D053-the-release-workflow-runs-only-for-a-version-tag.md) | The Release workflow runs only for a version tag | Decided |
+| [D53](D053-the-release-workflow-runs-only-for-a-version-tag.md) | The Release workflow runs only for a version tag | Decided. Amended by D76 |
 | [D54](D054-a-script-makes-the-screenshots-of-the-readme-in-ghostty.md) | A script makes the screenshots of the README in Ghostty | Decided |
 | [D55](D055-a-document-is-written-to-a-pdf-with-ivy-as-vectors.md) | A document is written to a pdf with ivy, as vectors | Decided. Amended by D67 |
 | [D56](D056-pure-go-codecs-replace-libvips.md) | Pure Go codecs replace libvips | Decided. Amends D5. Amends D8. Amends D9. Amends D22. Amends D27. Amended by D57 |
@@ -102,3 +102,4 @@ A new decision gets the next number, a file of its own, and a row here.
 | [D73](D073-the-homebrew-workflow-runs-at-minute-3.md) | The Homebrew workflow runs at minute 3 | Decided. Amends D66 |
 | [D74](D074-the-macos-tests-run-in-a-workflow-started-by-hand.md) | The macOS tests run in a workflow started by hand | Decided. Amends D14 |
 | [D75](D075-the-macos-binaries-build-on-an-intel-runner.md) | The macOS binaries build on an Intel runner | Decided. Amends D15 |
+| [D76](D076-a-version-tag-publishes-the-release.md) | A version tag publishes the release | Decided. Amends D53 |

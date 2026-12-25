@@ -1,6 +1,6 @@
 # D53. The Release workflow runs only for a version tag
 
-Status: Decided.
+Status: Decided. Amended by D76.
 
 The Release workflow ran on each push. It built the binaries for Linux,
 macOS and Windows on seven runners, and drafted a release only when the push

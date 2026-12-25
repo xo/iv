@@ -1,6 +1,8 @@
 name: Release
 # a release builds the binaries on seven runners, so it runs only for a pushed
-# version tag, and not for each push. The Test workflow tests each push (D53)
+# version tag, and not for each push. The Test workflow tests each push (D53).
+# The message of the tag holds the notes, and the workflow publishes the
+# release (D76)
 on:
   push:
     tags:
@@ -11,8 +13,36 @@ env:
   GO_VERSION: stable
 
 jobs:
+  # the builds need this job, so a tag with no notes stops the release early
+  notes:
+    name: Read the notes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Read the notes
+        run: |
+          # the checkout makes a lightweight tag of an annotated one
+          git fetch --force origin "refs/tags/$VER:refs/tags/$VER"
+          if [ "$(git cat-file -t "refs/tags/$VER")" != tag ]; then
+            echo "::error::$VER is not an annotated tag, so the release has no notes"
+            exit 1
+          fi
+          git for-each-ref --format='%(contents)' "refs/tags/$VER" > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::$VER has an empty message, so the release has no notes"
+            exit 1
+          fi
+          cat notes.md
+      - name: Archive the notes
+        uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: notes.md
+
   build_for_linux:
     name: Build for Linux (${{ matrix.arch }})
+    needs: notes
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -67,6 +97,7 @@ jobs:
 
   build_for_macos:
     name: Build for macOS (${{ matrix.arch }})
+    needs: notes
     # both archs build on an Intel runner, because GitHub often has no arm64
     # runner free. The C compiler of Apple builds for both (D75)
     runs-on: macos-15-intel
@@ -136,6 +167,7 @@ jobs:
 
   build_for_windows:
     name: Build for Windows
+    needs: notes
     runs-on: windows-latest
     defaults:
       run:
@@ -172,22 +204,42 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Draft Release
+    name: Publish Release
     needs:
       - build_for_linux
       - build_for_macos
       - build_for_macos_universal
       - build_for_windows
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v8
-      - name: Release
-        uses: softprops/action-gh-release@v3
-        with:
-          name: ${{ env.APP }} ${{ env.VER }}
-          draft: true
-          generate_release_notes: true
-          files: |
-            dist-*/*/*/*.tar.bz2
-            dist-*/*/*/*.zip
+      # the release stays a draft until it has every archive (D76). A second
+      # run of this job continues with the draft of the first one
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # a pattern that matches no file adds nothing to the list
+          shopt -s nullglob
+          FILES=(dist-*/*/*/*.tar.bz2 dist-*/*/*/*.zip)
+          if [ "${#FILES[@]}" != 6 ]; then
+            echo "::error::expected 6 archives, got ${#FILES[@]}: ${FILES[*]}"
+            exit 1
+          fi
+          if ! gh release view "$VER" > /dev/null 2>&1; then
+            gh release create "$VER" --verify-tag --draft --title "$APP $VER" --notes-file notes/notes.md
+          fi
+          gh release upload "$VER" --clobber "${FILES[@]}"
+          gh release edit "$VER" --draft=false --latest
+
+  # GitHub starts no workflow for a release that this token published (D76)
+  announce:
+    name: Announce
+    needs: release
+    uses: ./.github/workflows/announce.yml
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

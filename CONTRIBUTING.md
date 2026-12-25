@@ -102,28 +102,25 @@ The maintainers make each release. A release has a version tag, such as
 1. Make sure that every job of the Test workflow passed on the commit to
    release. Then start the macOS workflow from the Actions page of the
    repository, and make sure that it passed too (D74).
-2. Tag the commit, and push the tag:
+2. Write the notes of the release to a file, such as `notes.md`. Tag the
+   commit with the notes as the message of the tag, and push the tag. Without
+   `--cleanup=whitespace`, git removes each line that starts with `#`:
 
    ```sh
-   git tag v0.24.3
-   git push origin v0.24.3
+   git tag -a --cleanup=whitespace -F notes.md v0.24.8
+   git push origin v0.24.8
    ```
 
 3. The Release workflow builds `iv` for Linux amd64 and arm64, for macOS
    amd64 and arm64 and as one universal binary, and for Windows amd64
-   (D15, D32). It makes a draft release with the six archives.
-4. Write the notes of the release, and publish it:
-
-   ```sh
-   gh release edit v0.24.3 --title "iv v0.24.3" --notes-file notes.md --draft=false --latest
-   ```
-
-5. The Announce Release workflow posts the release to Discord when it is
-   published. Scheduled workflows update the AUR packages `iv-cli` and
-   `iv-cli-bin`, and the formula in the `xo/homebrew-xo` tap, within 12
-   hours (D52, D66, D69). They put the notes of the release in their
-   commits, so a release with no notes is not published to them.
-6. The APT and RPM workflows put the packages of the release in the
+   (D15, D32, D75). When every build passes, it publishes the release with
+   the notes and the six archives (D76). If a job fails, start the failed
+   jobs again from the Actions page.
+4. The Release workflow then posts the release to Discord. Scheduled
+   workflows update the AUR packages `iv-cli` and `iv-cli-bin`, and the
+   formula in the `xo/homebrew-xo` tap, within 12 hours (D52, D66, D69).
+   They put the notes of the release in their commits.
+5. The APT and RPM workflows put the packages of the release in the
    repositories at `apt.xoxo.sh` and `rpm.xoxo.sh` within 12 hours (D72).
    To publish sooner, start a workflow by hand:
 

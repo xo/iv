@@ -1,9 +1,14 @@
 name: Announce Release
 # The Homebrew and AUR workflows bump the formula and the packages on a
-# schedule (D52, D66). This workflow only announces the release.
+# schedule (D52, D66). This workflow only announces the release. The Release
+# workflow calls it, and it also runs for a release published by hand (D76).
 on:
   release:
     types: [published]
+  workflow_call:
+    secrets:
+      DISCORD_WEBHOOK_URL:
+        required: true
 env:
   APP: iv
   VER: ${{ github.ref_name }}
