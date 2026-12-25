@@ -43,11 +43,11 @@ every other agent read the same rules. Edit this file, not that one.
 | measuring a change for speed | the Performance section of `README.md`, and D26 |
 | changing animation | `ivcmd/animate.go`, `decoder/anim.go`, D19, D42 and D43 |
 | changing how the output of `iv` looks in a terminal | `docs/screenshots/screenshots.sh`. Run it, and look at each screenshot |
-| changing a workflow | D14, D15, D52, D53, D66, D68, D69, D71 to D76, and the comments in `.github/workflows/` |
+| changing a workflow | D14, D15, D52, D53, D66, D68, D69, D71 to D77, and the comments in `.github/workflows/` |
 | writing a document, a code comment, an error message or a commit message | the `simple-english` skill. Load it first |
 | writing or reviewing Go code | the `go-pedantry` skill. Load it first, then the Go conventions below |
 | adding or updating an agent skill | the Agent skills section of `CONTRIBUTING.md`, and D21 |
-| making a release | the Releases section of `CONTRIBUTING.md`, then D15, D53, D69, D71, D72, D74, D75 and D76 |
+| making a release | the Releases section of `CONTRIBUTING.md`, then D15, D53, D69, D71, D72, D74, D75, D76 and D77 |
 
 `CONTRIBUTING.md` is the same guide for a person, and shorter. `README.md` is
 for a person who uses `iv`.
@@ -191,7 +191,8 @@ Windows (D14). The job `Test (no cgo)` builds, vets and tests on Linux
 with `CGO_ENABLED=0`, with no race detector (D68). It also vets the code for
 macOS. No push runs the tests on macOS, so a CI run that passes says nothing
 about them. A maintainer starts the macOS workflow, `macos.yml`, from the
-Actions page (D74). If you changed what a build
+Actions page (D74). It runs on Intel, and nothing runs `iv` on Apple silicon
+(D77). If you changed what a build
 with no blitz does, run its tests too:
 
 ```sh

@@ -101,7 +101,8 @@ The maintainers make each release. A release has a version tag, such as
 
 1. Make sure that every job of the Test workflow passed on the commit to
    release. Then start the macOS workflow from the Actions page of the
-   repository, and make sure that it passed too (D74).
+   repository, and make sure that it passed too (D74). It tests
+   macOS on Intel. Nothing tests Apple silicon (D77).
 2. Write the notes of the release to a file, such as `notes.md`. Tag the
    commit with the notes as the message of the tag, and push the tag. Without
    `--cleanup=whitespace`, git removes each line that starts with `#`:

@@ -1,6 +1,6 @@
 # D75. The macOS binaries build on an Intel runner
 
-Status: Decided. Amends D15.
+Status: Decided. Amends D15. Amended by D77.
 
 D15 built each macOS binary on a runner of its own architecture, and joined
 the two on an arm64 runner. On 2026-12-25 the release of v0.24.6 failed two

@@ -1,6 +1,6 @@
 # D74. The macOS tests run in a workflow started by hand
 
-Status: Decided. Amends D14.
+Status: Decided. Amends D14. Amended by D77.
 
 D14 made the Test workflow run on `macos-latest` for each push and each pull
 request. GitHub often has no macOS runner free. The job then ends before it

@@ -99,12 +99,12 @@ Debian 12 or on RHEL 9. `libblitz1.a` of blitz calls `__isoc23_sscanf` and
 archives without them. Then build the Linux binaries in a container with an
 older glibc, and lower `GLIBC_FLOOR` in the Release workflow.
 
-### Move the macOS release jobs off the Intel runner
+### Move the macOS jobs off the Intel runner
 
-Source: D75. The Release workflow builds the macOS binaries on
-`macos-15-intel`. GitHub deprecates its macOS 15 images, and ends its Intel
-runners in 2027. Before then, build both binaries on an arm64 runner, or on a
-macOS computer that the maintainers run.
+Source: D75 and D77. The Release and macOS workflows run on `macos-15-intel`.
+GitHub deprecates its macOS 15 images, and ends its Intel runners in 2027.
+Before then, use an arm64 runner, or a macOS computer that the maintainers
+run. That computer can then also test `iv` on Apple silicon.
 
 ### Stop installing curl for ffmpeg on Windows
 
